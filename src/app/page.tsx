@@ -9,7 +9,7 @@ import TrustBadges from '@/components/marketing/TrustBadges';
 import FinancialImpact from '@/components/marketing/FinancialImpact';
 import Features from '@/components/marketing/Features';
 
-import MockUIPreview from '@/components/marketing/MockUIPreview';
+import LiveSystemGallery from '@/components/marketing/LiveSystemGallery';
 import Ecosystem from '@/components/marketing/Ecosystem';
 import SafeFailSandbox from '@/components/marketing/SafeFailSandbox';
 import Pricing from '@/components/marketing/Pricing';
@@ -25,7 +25,7 @@ export default function MarketingPage() {
       <Features />
       
       <Ecosystem />
-      <MockUIPreview />
+      <LiveSystemGallery />
       <SafeFailSandbox />
       <Pricing />
       <FAQ />
