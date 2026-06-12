@@ -6,6 +6,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import TopNav from '@/components/marketing/TopNav';
 import MermaidDiagram from '@/components/marketing/MermaidDiagram';
+import BenefitCards from '@/components/marketing/BenefitCards';
 import '@/app/marketing.css';
 
 interface Props {
@@ -58,15 +59,7 @@ export default async function KnowledgeBaseDoc({ params }: Props) {
               </Link>
             </div>
             
-            <article className="markdown-content" style={{
-              background: 'var(--mkt-glass-bg)',
-              border: '1px solid var(--mkt-glass-border)',
-              borderRadius: '16px',
-              padding: '2.5rem',
-              color: 'rgba(255, 255, 255, 0.85)',
-              lineHeight: 1.7,
-              fontSize: '1.05rem'
-            }}>
+            <article className="kb-article-container">
               <ReactMarkdown 
                 remarkPlugins={[remarkGfm]}
                 components={{
@@ -77,10 +70,14 @@ export default async function KnowledgeBaseDoc({ params }: Props) {
                   ul: ({node, ...props}) => <ul style={{ marginBottom: '1.2rem', paddingLeft: '1.5rem', listStyleType: 'disc' }} {...props} />,
                   ol: ({node, ...props}) => <ol style={{ marginBottom: '1.2rem', paddingLeft: '1.5rem', listStyleType: 'decimal' }} {...props} />,
                   li: ({node, ...props}) => <li style={{ marginBottom: '0.5rem' }} {...props} />,
+                  img: ({node, ...props}) => <img style={{ maxWidth: '100%', height: 'auto', borderRadius: '8px', border: '1px solid var(--mkt-glass-border)', marginTop: '1rem' }} {...props} />,
                   code: ({node, inline, className, children, ...props}: any) => {
                     const match = /language-(\w+)/.exec(className || '');
                     if (!inline && match && match[1] === 'mermaid') {
                       return <MermaidDiagram chart={String(children).replace(/\n$/, '')} />;
+                    }
+                    if (!inline && match && match[1] === 'benefits') {
+                      return <BenefitCards />;
                     }
                     return inline 
                       ? <code style={{ background: 'rgba(255,255,255,0.1)', padding: '0.2rem 0.4rem', borderRadius: '4px', fontSize: '0.9em', color: '#60a5fa' }} {...props}>{children}</code>

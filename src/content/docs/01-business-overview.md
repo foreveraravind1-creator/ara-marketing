@@ -4,37 +4,34 @@
 
 ## Core Value Proposition
 
-Medical billing denials cost US healthcare providers billions annually, with the average manual follow-up phone call costing over $25 in FTE time and taking 14+ days to resolve. 
+## Core Value Proposition
 
-AR Automator Ext replaces this manual process by:
-- **Reducing Cost:** Lowering the cost of a follow-up to < $0.50 per API execution.
-- **Increasing Speed:** Attempting resolutions within 1 hour of a denial being posted.
-- **Improving Accuracy:** Leveraging a self-learning loop (ChromaDB) that remembers exact payer idiosyncrasies from past failed calls.
+```benefits
+```
 
 ## The End-to-End Claim Journey
 
 ```mermaid
-sequenceDiagram
-    participant EHR as 🏥 EHR / Clearinghouse
-    participant Extract as 👁️ Data Extractor
-    participant Brain as 🧠 Denial Triage
-    participant Vapi as 🗣️ Voice AI
-    participant Payer as 🏢 Insurance Payer
-    participant QA as ⚖️ AI QA Scorer
-
-    EHR->>Extract: Claim Marked Denied
-    Extract->>Brain: Extract Patient/NPI/TaxID seamlessly
-    Brain->>Brain: Analyze CARC/RARC Codes
+flowchart TD
+    Trigger[📄 Step 1: Claim Denial Received] --> AI[⚙️ Step 2: AI Analyzes & Extracts Data]
     
-    alt Deterministic Routing (80%)
-        Brain-->>EHR: Auto-reprocess / Bill to Patient
-    else Phone Call Required (20%)
-        Brain->>Vapi: Prepare IVR Path & Strategy
-        Vapi->>Payer: Outbound Dial & Negotiate
-        Payer-->>Vapi: Provide Status/Resolution
-        Vapi->>QA: Send Transcript
-        QA->>Brain: Audit Score (< 8.5 triggers new rules)
-    end
+    AI --> Decision{🔀 Step 3: Smart Decision Path}
+    
+    Decision -->|80% of Cases| EasyWin[⚡ Step 4a: Automated Resubmission]
+    Decision -->|20% of Cases| Call[🤖 Step 4b: Robot Negotiator Calls Payer]
+    
+    EasyWin --> Resolve[✅ Step 5: Claim Resolved]
+    Call --> Resolve
+    
+    Resolve -.->|Continuous Learning| DB[(🧠 System Memory Updated)]
+
+    style Trigger fill:#1e293b,stroke:#f87171,color:#fff
+    style AI fill:#0f172a,stroke:#38bdf8,color:#fff
+    style Decision fill:#0f172a,stroke:#c084fc,color:#fff
+    style EasyWin fill:#064e3b,stroke:#4ade80,color:#fff
+    style Call fill:#1e293b,stroke:#f472b6,color:#fff
+    style Resolve fill:#064e3b,stroke:#10b981,color:#fff
+    style DB fill:#1e293b,stroke:#fbbf24,color:#fff
 ```
 
 ## Stateful Core vs. Stateless Satellites
