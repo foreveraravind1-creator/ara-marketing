@@ -87,7 +87,7 @@ export default function MermaidDiagram({ chart }: { chart: string }) {
 
   if (!svgContent) {
     return (
-      <div 
+      <span 
         className="mermaid-container" 
         style={{
           display: 'flex',
@@ -99,16 +99,17 @@ export default function MermaidDiagram({ chart }: { chart: string }) {
           borderRadius: '16px',
           margin: '2rem 0',
           overflowX: 'auto',
-          minHeight: '200px'
+          minHeight: '200px',
+          whiteSpace: 'normal'
         }}
       >
-        <div style={{ color: '#94a3b8' }}>Rendering architecture...</div>
-      </div>
+        <span style={{ color: '#94a3b8' }}>Rendering architecture...</span>
+      </span>
     );
   }
 
   return (
-    <div 
+    <span 
       className="mermaid-container" 
       ref={containerRef}
       dangerouslySetInnerHTML={{ __html: svgContent }} 
@@ -122,7 +123,8 @@ export default function MermaidDiagram({ chart }: { chart: string }) {
         borderRadius: '16px',
         margin: '2rem 0',
         overflowX: 'auto',
-        minHeight: '200px'
+        minHeight: '200px',
+        whiteSpace: 'normal'
       }}
     />
   );

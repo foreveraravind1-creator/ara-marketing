@@ -28,14 +28,14 @@ export default function BenefitCards() {
   ];
 
   return (
-    <div style={{ 
+    <span style={{ 
       display: 'grid', 
       gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', 
       gap: '1.5rem', 
       margin: '2rem 0' 
     }}>
       {cards.map((card, idx) => (
-        <div key={idx} style={{
+        <span key={idx} style={{
           background: card.color,
           border: `1px solid ${card.border}`,
           borderRadius: '16px',
@@ -44,7 +44,8 @@ export default function BenefitCards() {
           flexDirection: 'column',
           alignItems: 'flex-start',
           transition: 'transform 0.2s ease, filter 0.2s ease',
-          cursor: 'default'
+          cursor: 'default',
+          whiteSpace: 'normal'
         }}
         onMouseEnter={(e) => {
           e.currentTarget.style.transform = 'translateY(-4px)';
@@ -55,15 +56,15 @@ export default function BenefitCards() {
           e.currentTarget.style.filter = 'none';
         }}
         >
-          <div style={{ marginBottom: '1rem', padding: '0.5rem', background: 'rgba(0,0,0,0.2)', borderRadius: '12px' }}>
+          <span style={{ marginBottom: '1rem', padding: '0.5rem', background: 'rgba(0,0,0,0.2)', borderRadius: '12px' }}>
             {card.icon}
-          </div>
+          </span>
           <h4 style={{ margin: '0 0 0.5rem 0', fontSize: '1.1rem', color: '#fff', fontWeight: 600 }}>{card.title}</h4>
           <p style={{ margin: 0, fontSize: '0.9rem', color: 'rgba(255,255,255,0.7)', lineHeight: 1.5 }}>
             {card.description}
           </p>
-        </div>
+        </span>
       ))}
-    </div>
+    </span>
   );
 }

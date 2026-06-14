@@ -8,9 +8,9 @@ import Hero from '@/components/marketing/Hero';
 import TrustBadges from '@/components/marketing/TrustBadges';
 import FinancialImpact from '@/components/marketing/FinancialImpact';
 import Features from '@/components/marketing/Features';
-
-import LiveSystemGallery from '@/components/marketing/LiveSystemGallery';
+import Security from '@/components/marketing/Security';
 import Ecosystem from '@/components/marketing/Ecosystem';
+import LiveSystemGallery from '@/components/marketing/LiveSystemGallery';
 import SafeFailSandbox from '@/components/marketing/SafeFailSandbox';
 import Pricing from '@/components/marketing/Pricing';
 import FAQ from '@/components/marketing/FAQ';
@@ -21,9 +21,8 @@ export default function MarketingPage() {
       <TopNav />
       <Hero />
       <TrustBadges />
-      <FinancialImpact />
       <Features />
-      
+      <Security />
       <Ecosystem />
       <LiveSystemGallery />
       <SafeFailSandbox />
