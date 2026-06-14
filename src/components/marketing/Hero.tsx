@@ -1,9 +1,11 @@
 'use client';
 import React, { useState } from 'react';
 import AudioPlayerWidget from './AudioPlayerWidget';
+import MockDashboard from './MockDashboard';
 
 export default function Hero() {
   const [showRoiModal, setShowRoiModal] = useState(false);
+  const [showDashboard, setShowDashboard] = useState(false);
   const [monthlyDenials, setMonthlyDenials] = useState<number | ''>('');
 
   const calculateRoi = () => {
@@ -76,6 +78,13 @@ export default function Hero() {
                 style={{ padding: '1.2rem 2.5rem', boxShadow: '0 0 20px rgba(59, 130, 246, 0.3)' }}
               >
                 Calculate Your Recovery ROI
+              </button>
+              <button 
+                onClick={() => setShowDashboard(true)}
+                className="mkt-btn mkt-btn-secondary" 
+                style={{ padding: '1.2rem 2.5rem' }}
+              >
+                Run Live Simulation
               </button>
             </div>
           </div>
@@ -160,6 +169,31 @@ export default function Hero() {
               </div>
             </div>
             
+          </div>
+        </div>
+      )}
+
+      {/* Interactive Dashboard Modal */}
+      {showDashboard && (
+        <div style={{
+          position: 'fixed',
+          top: 0, left: 0, right: 0, bottom: 0,
+          background: 'rgba(0,0,0,0.9)',
+          zIndex: 1000,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          backdropFilter: 'blur(8px)'
+        }}>
+          <div style={{ 
+            width: '100%', 
+            maxWidth: '1200px', 
+            height: '90vh', 
+            overflow: 'auto',
+            animation: 'fadeIn 0.3s ease-out',
+            padding: '20px'
+          }}>
+            <MockDashboard onExit={() => setShowDashboard(false)} />
           </div>
         </div>
       )}
