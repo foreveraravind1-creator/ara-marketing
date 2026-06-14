@@ -1,3 +1,4 @@
+'use client';
 import React, { useState } from 'react';
 import { Lock, FileKey2, Globe, ShieldCheck } from 'lucide-react';
 
