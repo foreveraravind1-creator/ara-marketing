@@ -1,0 +1,43 @@
+# 1st-Dollar (SKU A)
+
+> Deterministic, pure-Python first-dollar denial worklist copilot built for India-based US healthcare RCM pods.
+
+## Overview
+
+1st-Dollar (SKU A) collapses mixed US remittance files into a single SOP-driven, supervisor-reviewed denial worklist and exports a standardized 20-column biller Excel file. Zero EHR integration and zero AI token tax—all denial routing, threshold filtering, and accounting checks execute in pure Python with zero LLM decisions.
+
+## Supported Inputs
+
+- **X12 835 EDI:** Standard electronic remittance advice files parsed into claim- and service-line adjustment records.
+- **Kareo-Style Spreadsheets (`CSV` / `XLSX` / `XLS`):** Unpaid claim and denial spreadsheets normalized via per-practice column mapping.
+- **Text-Layer EOB / ERA PDFs:** Native text-layer PDF remittances from Optum/UMR/UHC/AARP, Gateway, eCW, eRemittance, and ERA-print layouts.
+
+## Core Pipeline Logic
+
+- **Primary CARC Routing:** Deterministically prioritizes actionable work codes over routine contractual write-offs (`CO-45`).
+- **Configurable CO-45 Threshold:** Defaults to `$1,000` (configurable per practice) so high-dollar contractual adjustments surface for review while routine under-threshold write-offs stay filtered.
+- **Exact-Cent MATH Reconciliation:** Verifies penny-exact accounting on every line (`billed = paid + CAS + patient_resp`) and flags arithmetic mismatches before export.
+- **Timely Filing Checks:** Flags claims approaching or exceeding filing windows during triage.
+- **Supervisor HITL:** Supervisors approve or reject triaged items before export, with approve/reject states preserved across file re-uploads.
+- **20-Column Biller Excel Export:** Standardized spreadsheet output ready for RCM billers.
+
+## Operational Control & Auditability
+
+- TLS-encrypted transport for uploads, review actions, and exports.
+- Practice-level isolation for files, column mappings, thresholds, and supervisor decisions.
+- Encrypted audit logging for uploads, triage runs, and HITL actions.
+- Fail-closed production configuration.
+- Pure-Python deterministic routing and math (no LLM decisions).
+
+## Pricing & Pilot Offers (Flat Pricing — Zero Per-Claim or % of Collections Fees)
+
+- **Free De-Identified Sample Run ($0):** Send 5–10 de-identified text-layer PDFs, 835s, or unpaid spreadsheets and inspect the 20-column Excel output. Zero IT or procurement friction to evaluate.
+- **60-Day Pilot ($1,500 flat):** 1 practice/pod, supported 835 + spreadsheet + text-layer PDF formats, supervisor HITL, baseline tracking, and zero AI token or per-claim surcharges.
+- **Founding Partner ($650/month):** Locked-in flat monthly rate per practice/pod after the 60-day pilot. Cloud-hosted SaaS with zero AI tax (private/on-prem deployment available for enterprise pods).
+
+## Explicit Non-Goals (Out of Scope for SKU A)
+
+- No scanned/image-only PDF OCR.
+- No autodialing, telephony, or payer IVR voice automation.
+- No clearinghouse API integrations or EHR scraping extensions.
+- No unverified HIPAA certification, SOC 2, Zero-PHI, or recovered-dollar guarantee claims.

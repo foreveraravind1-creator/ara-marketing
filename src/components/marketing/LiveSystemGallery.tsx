@@ -1,119 +1,91 @@
-"use client";
+import React from 'react';
+import DemoPlayButton from './DemoPlayButton';
 
-import React, { useState } from 'react';
-import Image from 'next/image';
-
-const SCREENSHOTS = [
-  { file: "dashboard.png", title: "Executive Overview", desc: "Real-time system health, EBITDA savings, and active claim monitoring." },
-  { file: "claims.png", title: "Claims Ledger", desc: "Complete historical index of processed and processing insurance claims." },
-  { file: "rules.png", title: "Rule Manager", desc: "Configure carrier-specific logic and review AI-learned billing strategies." },
-  { file: "gatekeeper.png", title: "Intelligence Gatekeeper", desc: "BPO Operational Hub to review and manually approve AI dispatch strategies." },
-  { file: "simulations.png", title: "Simulation Audits", desc: "Review AI performance against mock payers and carrier-specific logic." },
-  { file: "settings.png", title: "System Settings", desc: "Configure local LLMs (Llama 3.1) and strict Guardian safety protocols." }
+const CHAPTERS = [
+  {
+    time: '0:00',
+    title: 'Mixed Remittance Upload',
+    desc: 'Drop 835 EDI, Kareo CSV/XLSX/XLS, and text-layer EOB PDFs into a practice workspace.',
+  },
+  {
+    time: '0:20',
+    title: 'CARC + Exact-Cent Triage',
+    desc: 'Pure-Python routing applies primary CARC priority, CO-45 threshold, and MATH check.',
+  },
+  {
+    time: '0:40',
+    title: 'Supervisor HITL & 20-Col Excel',
+    desc: 'Approve or reject items (preserved across re-uploads) and export the biller spreadsheet.',
+  },
 ];
 
 export default function LiveSystemGallery() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-
   return (
-    <section id="demo" style={{ padding: '8rem 0', position: 'relative' }}>
-      <div className="mkt-container">
-        <div style={{ textAlign: 'center', marginBottom: '4rem' }} className="mkt-animate-up">
-          <span style={{ 
-              display: 'inline-block',
-              padding: '6px 16px', 
-              borderRadius: '20px', 
-              background: 'rgba(59, 130, 246, 0.15)',
-              color: '#60a5fa',
-              fontSize: '0.85rem',
-              fontWeight: 700,
-              marginBottom: '1rem',
-              border: '1px solid rgba(59, 130, 246, 0.3)',
-              letterSpacing: '0.05em',
-              textTransform: 'uppercase'
-            }}>
-              Live Enterprise Dashboard
-          </span>
-          <h2 className="mkt-h2">See The Platform in Action</h2>
-          <p className="mkt-p" style={{ margin: '0 auto' }}>
-            Real screenshots from our local, air-gapped deployment environment.
+    <section id="demo" aria-labelledby="demo-heading" className="bg-white py-16">
+      <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+        <div className="mx-auto mb-10 max-w-4xl text-center">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[#1E3A8A]">
+            60-Second Walkthrough
+          </p>
+          <h2
+            id="demo-heading"
+            className="mt-2 text-2xl font-semibold tracking-[-0.025em] text-[#0F172A] sm:text-3xl"
+          >
+            See 1st-Dollar (SKU A) in Action
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+            Watch mixed 835 EDI, unpaid spreadsheets, and text-layer EOB PDFs turn into a supervisor-reviewed 20-column biller Excel worklist.
           </p>
         </div>
 
-        <div className="mkt-glass-panel mkt-animate-up delay-200" style={{ padding: '2rem', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          
-          {/* Main Image Viewer */}
-          <div style={{ 
-            width: '100%', 
-            aspectRatio: '16/9', 
-            position: 'relative', 
-            borderRadius: '16px', 
-            overflow: 'hidden',
-            border: '1px solid var(--mkt-glass-border)',
-            boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
-            marginBottom: '1.5rem',
-            background: '#030712'
-          }}>
-            <Image 
-              src={`/screenshots/${SCREENSHOTS[currentIndex].file}`}
-              alt={SCREENSHOTS[currentIndex].title}
-              fill
-              style={{ objectFit: 'contain' }}
-              priority
+        {/* Compact Dark-Framed Video Preview Card */}
+        <div className="mx-auto max-w-4xl overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-[0_16px_40px_-14px_rgba(15,23,42,0.12)]">
+          <div className="relative flex min-h-[260px] w-full flex-col justify-between overflow-hidden bg-[#0F172A] p-4 sm:aspect-video sm:p-6">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-20"
+              style={{
+                backgroundImage: 'radial-gradient(#64748b 1px, transparent 1px)',
+                backgroundSize: '20px 20px',
+              }}
             />
-            {/* Caption Overlay */}
-            <div style={{
-              position: 'absolute',
-              bottom: 0, left: 0, right: 0,
-              background: 'linear-gradient(to top, rgba(3,7,18,0.95), transparent)',
-              padding: '2rem',
-              paddingTop: '4rem',
-              pointerEvents: 'none'
-            }}>
-              <h3 style={{ color: '#fff', fontSize: '1.5rem', fontWeight: 700, marginBottom: '0.5rem' }}>
-                {SCREENSHOTS[currentIndex].title}
-              </h3>
-              <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: '1rem', margin: 0 }}>
-                {SCREENSHOTS[currentIndex].desc}
+
+            {/* Top Meta Bar (Flex Flow - Never Overlaps Center Play Button) */}
+            <div className="relative flex items-center justify-between gap-2">
+              <span className="rounded border border-slate-700 bg-slate-900/90 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-300">
+                Synthetic Walkthrough • SKU A
+              </span>
+              <span className="rounded border border-slate-700 bg-slate-900/90 px-2.5 py-1 font-mono text-xs font-semibold tabular-nums text-[#F8FAFC]">
+                0:60
+              </span>
+            </div>
+
+            {/* Centered Play Button & Placeholder Label */}
+            <div className="relative my-auto flex flex-col items-center justify-center gap-3 py-5 text-center">
+              <DemoPlayButton />
+
+              <p className="font-mono text-xs font-semibold text-[#F8FAFC] sm:text-base">
+                [Embed 60-Second Synthetic Demo Video / SKU-A Screenshot]
+              </p>
+              <p className="max-w-md text-xs leading-relaxed text-slate-300 sm:text-sm">
+                Drop in your 16:9 synthetic walkthrough recording or SKU-A worklist screenshot here.
               </p>
             </div>
+
+            <div className="relative h-2" aria-hidden="true" />
           </div>
 
-          {/* Thumbnails */}
-          <div style={{ display: 'flex', gap: '1rem', overflowX: 'auto', paddingBottom: '1rem', width: '100%' }}>
-            {SCREENSHOTS.map((item, idx) => (
-              <div 
-                key={item.file}
-                onClick={() => setCurrentIndex(idx)}
-                style={{
-                  minWidth: '180px',
-                  height: '100px',
-                  position: 'relative',
-                  borderRadius: '8px',
-                  overflow: 'hidden',
-                  cursor: 'pointer',
-                  border: currentIndex === idx ? '2px solid var(--mkt-primary)' : '1px solid transparent',
-                  opacity: currentIndex === idx ? 1 : 0.4,
-                  transition: 'all 0.2s ease-in-out',
-                  background: '#030712'
-                }}
-                onMouseEnter={(e) => {
-                  if (currentIndex !== idx) e.currentTarget.style.opacity = '0.8';
-                }}
-                onMouseLeave={(e) => {
-                  if (currentIndex !== idx) e.currentTarget.style.opacity = '0.4';
-                }}
-              >
-                <Image 
-                  src={`/screenshots/${item.file}`}
-                  alt={item.title}
-                  fill
-                  style={{ objectFit: 'cover' }}
-                />
+          <div className="grid grid-cols-1 divide-y divide-[#E2E8F0] border-t border-[#E2E8F0] bg-[#F5F7FA] md:grid-cols-3 md:divide-x md:divide-y-0">
+            {CHAPTERS.map((chapter) => (
+              <div key={chapter.time} className="p-4 sm:px-5 sm:py-4">
+                <div className="font-mono text-xs font-semibold tabular-nums text-[#1E3A8A]">
+                  {chapter.time}
+                </div>
+                <div className="mt-1 text-sm font-semibold text-[#0F172A]">{chapter.title}</div>
+                <p className="mt-1 text-xs leading-relaxed text-slate-600">{chapter.desc}</p>
               </div>
             ))}
           </div>
-
         </div>
       </div>
     </section>

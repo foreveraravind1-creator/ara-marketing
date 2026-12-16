@@ -1,24 +1,55 @@
-"use client";
-
 import React from 'react';
 import Link from 'next/link';
+import LeadCtaButton from './LeadCtaButton';
 
 export default function TopNav() {
   return (
-    <header style={{ position: 'sticky', top: 0, zIndex: 50, background: 'rgba(3, 7, 18, 0.8)', backdropFilter: 'blur(12px)', borderBottom: '1px solid var(--mkt-glass-border)' }}>
-      <div className="mkt-container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '5rem' }}>
-        <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#fff', letterSpacing: '-0.02em' }}>
-          <Link href="/" style={{ color: 'inherit', textDecoration: 'none' }}>AR Automator</Link>
+    <header className="sticky top-0 z-50 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-sm">
+      <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-5 sm:px-8">
+        <div className="flex shrink-0 items-center gap-2.5 whitespace-nowrap">
+          <Link
+            href="/"
+            className="text-lg font-semibold tracking-tight text-[#0F172A] no-underline"
+          >
+            1st-Dollar
+          </Link>
+          <span className="rounded border border-[#BFDBFE] bg-[#EFF6FF] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#1E3A8A]">
+            SKU A
+          </span>
         </div>
-        <nav style={{ display: 'flex', gap: '2rem' }}>
-          <Link href="/#platform" style={{ color: 'var(--mkt-text-muted)', textDecoration: 'none', fontWeight: 500, transition: 'color 0.2s ease' }} onMouseEnter={(e) => e.currentTarget.style.color = '#fff'} onMouseLeave={(e) => e.currentTarget.style.color = 'var(--mkt-text-muted)'}>Platform</Link>
-          <Link href="/#simulations" style={{ color: 'var(--mkt-text-muted)', textDecoration: 'none', fontWeight: 500, transition: 'color 0.2s ease' }} onMouseEnter={(e) => e.currentTarget.style.color = '#fff'} onMouseLeave={(e) => e.currentTarget.style.color = 'var(--mkt-text-muted)'}>Simulations</Link>
-          <Link href="/#pricing" style={{ color: 'var(--mkt-text-muted)', textDecoration: 'none', fontWeight: 500, transition: 'color 0.2s ease' }} onMouseEnter={(e) => e.currentTarget.style.color = '#fff'} onMouseLeave={(e) => e.currentTarget.style.color = 'var(--mkt-text-muted)'}>Pricing</Link>
-          <Link href="/knowledge-base" style={{ color: 'var(--mkt-text-muted)', textDecoration: 'none', fontWeight: 500, transition: 'color 0.2s ease' }} onMouseEnter={(e) => e.currentTarget.style.color = '#fff'} onMouseLeave={(e) => e.currentTarget.style.color = 'var(--mkt-text-muted)'}>Trust Center</Link>
+
+        <nav
+          aria-label="Primary navigation"
+          className="hidden items-center gap-7 whitespace-nowrap text-sm font-medium text-slate-600 lg:flex"
+        >
+          <Link href="/#workflow" className="transition-colors duration-150 hover:text-[#0F172A]">
+            Workflow
+          </Link>
+          <Link href="/#formats" className="transition-colors duration-150 hover:text-[#0F172A]">
+            Formats
+          </Link>
+          <Link href="/#pipeline" className="transition-colors duration-150 hover:text-[#0F172A]">
+            Pipeline
+          </Link>
+          <Link href="/#security" className="transition-colors duration-150 hover:text-[#0F172A]">
+            Control &amp; Audit
+          </Link>
+          <Link href="/#pricing" className="transition-colors duration-150 hover:text-[#0F172A]">
+            Pricing
+          </Link>
+          <Link href="/#faq" className="transition-colors duration-150 hover:text-[#0F172A]">
+            FAQ
+          </Link>
         </nav>
-        <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-          <a href="http://127.0.0.1:8000/docs" target="_blank" rel="noopener noreferrer" className="mkt-btn mkt-btn-secondary" style={{ padding: '0.5rem 1rem', fontSize: '0.875rem' }}>API Docs</a>
-          <Link href="/#demo" className="mkt-btn mkt-btn-primary" style={{ padding: '0.5rem 1rem', fontSize: '0.875rem' }}>Book a Demo</Link>
+
+        <div className="flex shrink-0 items-center gap-3">
+          <LeadCtaButton
+            tier="Free De-Identified Sample Run ($0)"
+            location="nav"
+            className="inline-flex items-center justify-center whitespace-nowrap rounded-lg bg-[#1E3A8A] px-4 py-2 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#1D4ED8]"
+          >
+            Free Sample Run
+          </LeadCtaButton>
         </div>
       </div>
     </header>

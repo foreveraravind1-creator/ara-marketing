@@ -1,202 +1,87 @@
-'use client';
-import React, { useState } from 'react';
-import AudioPlayerWidget from './AudioPlayerWidget';
-import MockDashboard from './MockDashboard';
+import React from 'react';
+import Link from 'next/link';
+import { ArrowRight, Play } from 'lucide-react';
+import WorklistPreview from './WorklistPreview';
+import LeadCtaButton from './LeadCtaButton';
 
 export default function Hero() {
-  const [showRoiModal, setShowRoiModal] = useState(false);
-  const [showDashboard, setShowDashboard] = useState(false);
-  const [monthlyDenials, setMonthlyDenials] = useState<number | ''>('');
-
-  const calculateRoi = () => {
-    if (!monthlyDenials) return 0;
-    const currentCost = monthlyDenials * 25;
-    const newCost = monthlyDenials * 0.50;
-    return currentCost - newCost;
-  };
-
   return (
-    <section style={{ 
-      minHeight: '100vh', 
-      display: 'flex', 
-      flexDirection: 'column',
-      justifyContent: 'center',
-      position: 'relative',
-      paddingTop: '80px',
-      overflow: 'hidden'
-    }}>
-      {/* Background Image Setup */}
-      <div style={{
-        position: 'absolute',
-        top: 0, left: 0, right: 0, bottom: 0,
-        backgroundImage: 'url(/ar_hero_bg.png)',
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        opacity: 0.6,
-        zIndex: -1,
-      }} />
-      
-      {/* Overlay Darken */}
-      <div style={{
-        position: 'absolute',
-        top: 0, left: 0, right: 0, bottom: 0,
-        background: 'linear-gradient(to bottom, rgba(3, 7, 18, 0.4), rgba(3, 7, 18, 0.9))',
-        zIndex: -1,
-      }} />
-
-      <div className="mkt-container">
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '4rem', alignItems: 'center' }}>
-          
-          <div className="mkt-animate-up" style={{ opacity: 0 }}>
-            <span style={{ 
-              display: 'inline-block',
-              padding: '6px 16px', 
-              borderRadius: '20px', 
-              background: 'rgba(59, 130, 246, 0.15)',
-              color: '#60a5fa',
-              fontSize: '0.85rem',
-              fontWeight: 700,
-              marginBottom: '2rem',
-              border: '1px solid rgba(59, 130, 246, 0.3)',
-              letterSpacing: '0.05em',
-              textTransform: 'uppercase'
-            }}>
-              Enterprise AI Revenue Cycle Management
-            </span>
-            <h1 className="mkt-h1" style={{ marginBottom: '2.5rem', fontSize: '3.5rem' }}>
-              Stop Spending $25 Per Medical Billing Follow-Up Call.
-            </h1>
-            
-            <p className="mkt-p mkt-animate-up delay-100" style={{ opacity: 0, maxWidth: '750px', fontSize: '1.4rem', fontWeight: 400, color: 'rgba(255,255,255,0.7)', lineHeight: 1.5 }}>
-              AR Automator autonomously resolves claims denials within 1 hour of posting—dropping resolution costs to under $0.50 per claim.
+    <section aria-labelledby="hero-heading" className="bg-white pt-10 pb-14 lg:pt-12 lg:pb-16">
+      <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
+          {/* Left Column: Editorial Headline + CTA */}
+          <div className="lg:col-span-5">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[#1E3A8A]">
+              1st-Dollar (SKU A) • US Healthcare RCM
             </p>
-            
-            <div className="mkt-animate-up delay-200" style={{ display: 'flex', gap: '2rem', opacity: 0, alignItems: 'center', marginTop: '3rem' }}>
-              <button 
-                onClick={() => setShowRoiModal(true)}
-                className="mkt-btn mkt-btn-primary" 
-                style={{ padding: '1.2rem 2.5rem', boxShadow: '0 0 20px rgba(59, 130, 246, 0.3)' }}
+            <h1
+              id="hero-heading"
+              className="mt-3 text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-[#0F172A] sm:text-4xl lg:text-[2.6rem]"
+            >
+              Turn Mixed US Remittances Into a Supervisor-Ready Denial Worklist.
+            </h1>
+            <p className="mt-4 text-[15px] leading-[1.6] text-slate-600 sm:text-base">
+              Zero EHR integration. Zero AI token tax. Collapse 835s, unpaid spreadsheets, and text-layer EOB PDFs into a supervisor-approved 20-column Excel worklist with exact-cent math—live on your existing exports in minutes.
+            </p>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <LeadCtaButton
+                tier="Free De-Identified Sample Run ($0)"
+                location="hero"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#1E3A8A] px-5 py-3 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#1D4ED8]"
               >
-                Calculate Your Recovery ROI
-              </button>
-              <button 
-                onClick={() => setShowDashboard(true)}
-                className="mkt-btn mkt-btn-secondary" 
-                style={{ padding: '1.2rem 2.5rem' }}
+                Request a Free De-Identified Sample Run
+                <ArrowRight size={16} />
+              </LeadCtaButton>
+              <Link
+                href="/#demo"
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-[#0F172A] transition-colors duration-150 hover:bg-[#F5F7FA]"
               >
-                Run Live Simulation
-              </button>
+                <Play size={14} className="text-[#1E3A8A]" />
+                Watch 60-Sec Walkthrough
+              </Link>
+            </div>
+
+            <div className="mt-7 grid grid-cols-3 gap-4 border-t border-[#E2E8F0] pt-5">
+              <div>
+                <div className="font-mono text-sm font-semibold tabular-nums text-[#0F172A] sm:text-base">
+                  0 LLMs (No AI Tax)
+                </div>
+                <div className="mt-0.5 text-xs text-slate-600">Pure-Python math</div>
+              </div>
+              <div>
+                <div className="font-mono text-sm font-semibold text-[#0F172A] sm:text-base">
+                  Zero EHR Integration
+                </div>
+                <div className="mt-0.5 text-xs text-slate-600">Live on your exports</div>
+              </div>
+              <div>
+                <div className="font-mono text-sm font-semibold tabular-nums text-[#0F172A] sm:text-base">
+                  20-Col Excel Output
+                </div>
+                <div className="mt-0.5 text-xs text-slate-600">Supervisor HITL</div>
+              </div>
             </div>
           </div>
 
-          <div className="mkt-animate-up delay-300" style={{ opacity: 0 }}>
-            <AudioPlayerWidget audioSrc="" />
+          {/* Right Column: Live Interactive Worklist Preview over Subtle Dot-Grid */}
+          <div className="relative lg:col-span-7">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-3 rounded-2xl opacity-35"
+              style={{
+                backgroundImage: 'radial-gradient(#94a3b8 1px, transparent 1px)',
+                backgroundSize: '16px 16px',
+                maskImage: 'radial-gradient(ellipse at center, black 62%, transparent 100%)',
+                WebkitMaskImage: 'radial-gradient(ellipse at center, black 62%, transparent 100%)',
+              }}
+            />
+            <div className="relative">
+              <WorklistPreview />
+            </div>
           </div>
-
         </div>
       </div>
-
-      {/* ROI Modal */}
-      {showRoiModal && (
-        <div style={{
-          position: 'fixed',
-          top: 0, left: 0, right: 0, bottom: 0,
-          background: 'rgba(0,0,0,0.85)',
-          zIndex: 1000,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: '20px',
-          backdropFilter: 'blur(8px)'
-        }}>
-          <div style={{ 
-            background: 'rgba(15, 23, 42, 0.95)',
-            border: '1px solid var(--mkt-glass-border)',
-            padding: '3rem',
-            borderRadius: '24px',
-            width: '100%',
-            maxWidth: '600px',
-            position: 'relative',
-            animation: 'fadeIn 0.3s ease-out'
-          }}>
-            <button 
-              onClick={() => setShowRoiModal(false)}
-              style={{
-                position: 'absolute', top: '1.5rem', right: '1.5rem',
-                background: 'transparent', border: 'none', color: '#64748b',
-                cursor: 'pointer', fontSize: '1.5rem'
-              }}
-            >
-              ✕
-            </button>
-            
-            <h3 style={{ fontSize: '2rem', marginBottom: '1rem', color: '#fff' }}>ROI Calculator</h3>
-            <p style={{ color: 'var(--mkt-text-muted)', marginBottom: '2rem' }}>
-              See exactly how much revenue leakage you can stop today.
-            </p>
-
-            <div style={{ marginBottom: '2rem' }}>
-              <label style={{ display: 'block', marginBottom: '0.5rem', color: '#cbd5e1', fontWeight: 600 }}>
-                Inbound Monthly Denials
-              </label>
-              <input 
-                type="number" 
-                className="roi-input"
-                placeholder="e.g. 5000"
-                value={monthlyDenials}
-                onChange={(e) => setMonthlyDenials(e.target.value ? Number(e.target.value) : '')}
-              />
-            </div>
-
-            <div style={{ background: 'rgba(0,0,0,0.3)', padding: '1.5rem', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.05)' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem' }}>
-                <span style={{ color: '#94a3b8' }}>Current FTE Cost (at $25/claim)</span>
-                <span style={{ color: '#ef4444', fontWeight: 600 }}>
-                  ${monthlyDenials ? (monthlyDenials * 25).toLocaleString() : '0'}
-                </span>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem', paddingBottom: '1rem', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
-                <span style={{ color: '#94a3b8' }}>AR Automator Cost (at $0.50/claim)</span>
-                <span style={{ color: '#10b981', fontWeight: 600 }}>
-                  ${monthlyDenials ? (monthlyDenials * 0.5).toLocaleString() : '0'}
-                </span>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '1.25rem' }}>
-                <span style={{ color: '#fff', fontWeight: 600 }}>Monthly Savings</span>
-                <span style={{ color: '#3b82f6', fontWeight: 700 }}>
-                  ${calculateRoi().toLocaleString()}
-                </span>
-              </div>
-            </div>
-            
-          </div>
-        </div>
-      )}
-
-      {/* Interactive Dashboard Modal */}
-      {showDashboard && (
-        <div style={{
-          position: 'fixed',
-          top: 0, left: 0, right: 0, bottom: 0,
-          background: 'rgba(0,0,0,0.9)',
-          zIndex: 1000,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          backdropFilter: 'blur(8px)'
-        }}>
-          <div style={{ 
-            width: '100%', 
-            maxWidth: '1200px', 
-            height: '90vh', 
-            overflow: 'auto',
-            animation: 'fadeIn 0.3s ease-out',
-            padding: '20px'
-          }}>
-            <MockDashboard onExit={() => setShowDashboard(false)} />
-          </div>
-        </div>
-      )}
     </section>
   );
 }
